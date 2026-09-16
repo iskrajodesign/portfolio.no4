@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Iskra // Dark Brutalist UI/UX Architecture & Behavioral Design</title>
+<meta name="description" content="Forensic portfolio focusing on human psychology, dark brutalist web systems, and behavioral UX architecture.">
+<meta name="author" content="Iskra">
+<meta property="og:title" content="Iskra // UX Architecture & Behavioral Design">
+<meta property="og:description" content="I don't design pretty websites. I re-engineer human behavior. Explore the dossier.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iskrajodesign.github.io/portfolio.no3/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Iskra",
+  "jobTitle": "UI/UX Architect & Behavioral Specialist",
+  "url": "https://iskrajodesign.github.io/portfolio.no3/",
+  "knowsAbout": ["Human Psychology", "Figma Architecture", "Web Systems", "Behavioral Design"],
+  "description": "High-impact dark brutalist UX architecture and behavioral web design."
+}
+</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+:root { --accent: #FF3300; --marquee: 26s; }
+html, body { margin: 0; padding: 0; background: #080808; overflow-x: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #F0F0F0; }
+@keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+@keyframes rowGlitch { 0% { transform: translateX(0); } 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-1px); } 100% { transform: translateX(0); } }
+@keyframes scanSweep { 0% { top: -2%; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes lockFlicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.25; } 55% { opacity: 0.85; } }
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="background:#080808;color:#F0F0F0;font-family:'Inter',sans-serif;min-height:100vh;position:relative">
+
+  <sc-if value="{{ caseStudyOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:#080808;overflow-y:auto">
+      <div onClick="{{ closeCaseStudy }}" style="position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;padding:14px 20px;background:#080808;border-bottom:1px solid #222222">
+        <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:#F0F0F0;border:1px solid #333333;padding:8px 16px;cursor:pointer;transition:color .2s,border-color .2s" style-hover="color:var(--accent);border-color:var(--accent)">CLOSE [ X ]</span>
+      </div>
+      <dc-import name="FitTrack Forensic Case Study" hint-size="100%,1400px"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+    <div ref="{{ dockRef }}" onClick="{{ onDockClick }}" style="position:fixed;bottom:24px;right:24px;z-index:999;background:rgba(10,10,10,0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,68,0,0.4);display:flex;flex-direction:column;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#F0F0F0;white-space:nowrap">
+      <span data-target="behavioral-dna" role="button" aria-label="Jump to Behavioral DNA section" style="padding:10px 16px;cursor:pointer;border-bottom:1px solid rgba(255,68,0,0.25);transition:color .2s" style-hover="color:var(--accent)">[ 01 // DNA ]</span>
+      <span data-target="preview-buffer" role="button" aria-label="Jump to Project Index section" style="padding:10px 16px;cursor:pointer;border-bottom:1px solid rgba(255,68,0,0.25);transition:color .2s" style-hover="color:var(--accent)">[ 02 // INDEX ]</span>
+      <span data-target="selected-systems" role="button" aria-label="Jump to Selected Systems section" style="padding:10px 16px;cursor:pointer;border-bottom:1px solid rgba(255,68,0,0.25);transition:color .2s" style-hover="color:var(--accent)">[ 03 // SYSTEMS ]</span>
+      <span data-target="contact" role="button" aria-label="Jump to Contact section" style="padding:10px 16px;cursor:pointer;border-bottom:1px solid rgba(255,68,0,0.25);transition:color .2s" style-hover="color:var(--accent)">[ 04 // CONTACT ]</span>
+      <span data-target="scrolltop" role="button" aria-label="Scroll to top" style="padding:10px 16px;cursor:pointer;transition:color .2s" style-hover="color:var(--accent)">[ &#8593; TOP ]</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;z-index:998;background:#080808;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:52px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#F0F0F0">
+          <span>[ IJD // SYSTEM ]</span>
+          <span onClick="{{ toggleMobileMenu }}" style="font-size:22px;line-height:1;cursor:pointer;padding:10px;color:var(--accent)">&#10005;</span>
+        </div>
+        <div onClick="{{ onMobileNavClick }}" style="display:flex;flex-direction:column;flex:1;padding:8px 20px;overflow-y:auto">
+          <span data-target="behavioral-dna" role="button" aria-label="Jump to Behavioral DNA section" style="display:block;text-align:center;padding:22px 4px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:20px;letter-spacing:0.05em;color:#F0F0F0;cursor:pointer">[ 01 // DNA ]</span>
+          <span data-target="preview-buffer" role="button" aria-label="Jump to Project Index section" style="display:block;text-align:center;padding:22px 4px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:20px;letter-spacing:0.05em;color:#F0F0F0;cursor:pointer">[ 02 // INDEX ]</span>
+          <span data-target="selected-systems" role="button" aria-label="Jump to Selected Systems section" style="display:block;text-align:center;padding:22px 4px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:20px;letter-spacing:0.05em;color:#F0F0F0;cursor:pointer">[ 03 // SYSTEMS ]</span>
+          <span data-target="contact" role="button" aria-label="Jump to Contact section" style="display:block;text-align:center;padding:22px 4px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:20px;letter-spacing:0.05em;color:#F0F0F0;cursor:pointer">[ 04 // CONTACT ]</span>
+          <span data-target="scrolltop" role="button" aria-label="Scroll to top" style="display:block;text-align:center;padding:22px 4px;font-family:'Space Mono',monospace;font-size:20px;letter-spacing:0.05em;color:var(--accent);cursor:pointer">[ &#8593; TOP ]</span>
+        </div>
+        <div style="padding:20px;flex-shrink:0">
+          <a href="#contact" onClick="{{ toggleMobileMenu }}" style="display:block;text-align:center;width:100%;box-sizing:border-box;padding:18px 28px;border:1px solid #F0F0F0;color:#F0F0F0;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.1em;transition:background .2s,color .2s" style-hover="background:var(--accent);border-color:var(--accent);color:#080808">[&nbsp;INITIATE CONTACT&nbsp;]</a>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <div ref="{{ lensRef }}" style="position:fixed;top:0;left:0;width:200px;height:200px;border-radius:50%;border:1px solid var(--accent);backdrop-filter:invert(1) contrast(1.25) saturate(0);-webkit-backdrop-filter:invert(1) contrast(1.25) saturate(0);pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;will-change:transform">
+    <span style="position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);white-space:nowrap">X-RAY</span>
+  </div>
+
+  <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+    <div style="height:100vh;min-height:100vh;display:flex;flex-direction:column;overflow:hidden">
+      <div style="position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 20px;height:46px;background:#080808;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">[ SYSTEM: HUMAN PSYCHOLOGY x CLAUDE AI x FIGMA ARCHITECTURE ]</span>
+        <span style="display:flex;gap:20px;white-space:nowrap">
+          <span ref="{{ velRef }}" style="color:var(--accent)">VEL 0.00</span>
+          <span style="color:#F0F0F0">[ SKOPJE, MK // 2026 EDITION ]</span>
+        </span>
+      </div>
+
+      <div style="margin:auto 0;padding:0 clamp(20px,19vw,220px) 0 20px;container-type:inline-size">
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.85);margin-bottom:clamp(20px,4vw,44px);max-width:100%">
+          <span style="width:8px;height:8px;background:#FF2E00;display:block;flex-shrink:0;animation:blink 1.6s steps(1) infinite"></span>
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.95rem;letter-spacing:0.06em;color:#FFFFFF">INDEX 00 // MANIFESTO - THE SURFACE LIES. HOVER THE CURSOR TO REVEAL THE EVIDENCE.</span>
+        </div>
+        <h1 ref="{{ heroRef }}" style="margin:0;width:100%;max-width:100%;overflow:hidden;font-family:'Syne',sans-serif;font-weight:800;font-size:56px;line-height:0.88;letter-spacing:-0.03em;text-transform:uppercase;transform-origin:left top;will-change:transform"><span style="display:block;white-space:nowrap;word-break:keep-all;hyphens:none">I don't design</span><span style="display:block;white-space:nowrap;word-break:keep-all;hyphens:none">pretty websites.</span><span style="display:block;white-space:nowrap;word-break:keep-all;hyphens:none">I re-engineer</span><span style="display:block;white-space:nowrap;word-break:keep-all;hyphens:none;color:var(--accent)">human behavior.</span></h1>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="position:sticky;top:0;z-index:95;display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:52px;background:#080808;border-bottom:1px solid #222222;font-family:'Space Mono',monospace">
+      <span style="font-size:13px;letter-spacing:0.08em;color:#F0F0F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">[ IJD // SYSTEM ]</span>
+      <span onClick="{{ toggleMobileMenu }}" style="display:flex;flex-direction:column;gap:5px;padding:12px;margin:-12px;cursor:pointer">
+        <span style="width:22px;height:2px;background:#F0F0F0;display:block"></span>
+        <span style="width:22px;height:2px;background:#F0F0F0;display:block"></span>
+        <span style="width:22px;height:2px;background:var(--accent);display:block"></span>
+      </span>
+    </div>
+    <div style="padding:28px 22px 36px 22px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:flex-start;gap:10px;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.85)">
+        <span style="width:8px;height:8px;background:#FF2E00;display:block;flex-shrink:0;margin-top:5px;animation:blink 1.6s steps(1) infinite"></span>
+        <span style="font-size:11px;line-height:1.5;letter-spacing:0.06em;color:#FFFFFF;text-wrap:pretty">INDEX 00 // MANIFESTO - THE SURFACE LIES. TAP THE EVIDENCE BELOW TO REVEAL IT.</span>
+      </div>
+      <h1 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(38px,11.5vw,52px);line-height:1.02;letter-spacing:-0.02em;text-transform:uppercase"><span style="display:block">I don't design</span><span style="display:block">pretty websites.</span><span style="display:block">I re-engineer</span><span style="display:block;color:var(--accent)">human behavior.</span></h1>
+    </div>
+  </sc-if>
+
+  <div id="preview-buffer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:stretch;gap:1px;background:#222222;border-bottom:1px solid #222222">
+    <div onClick="{{ onSelectPreview }}" style="background:#080808;padding:20px 0;min-width:0">
+      <div style="padding:0 20px 14px 20px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ MATRIX // PROJECT INDEX ]</div>
+      <div data-row="1" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>FINE ART: UNFILTERED CANVAS</span><span style="color:#8a8a8a">[ 01 ]</span>
+      </div>
+      <div data-row="2" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>ARCHITECTURE STUDIO: EDITORIAL SPACE</span><span style="color:#8a8a8a">[ 02 ]</span>
+      </div>
+      <div data-row="3" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>SAAS PLATFORM: BEHAVIORAL WORKFLOW</span><span style="color:#8a8a8a">[ 03 ]</span>
+      </div>
+      <div data-row="4" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>K-9 GROOMING SALON: URBAN TAILS</span><span style="color:#8a8a8a">[ 04 ]</span>
+      </div>
+      <div data-row="5" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>HIGH-END E-COMMERCE</span><span style="color:#8a8a8a">[ 05 ]</span>
+      </div>
+      <div data-row="6" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>GASTRONOMY UI</span><span style="color:#8a8a8a">[ 06 ]</span>
+      </div>
+      <div data-row="7" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,16px);letter-spacing:0.06em;cursor:pointer;transition:background .18s,padding .18s,color .18s" style-hover="background:#111111;padding-left:32px;color:var(--accent)">
+        <span>FEELS LIKE BUBBLES</span><span style="color:#8a8a8a">[ 07 ]</span>
+      </div>
+    </div>
+    <div style="background:#111111;padding:24px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;height:100%">
+      <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ PREVIEW BUFFER ]</div>
+      <div ref="{{ previewFrameRef }}" onMouseMove="{{ onPreviewMove }}" onMouseLeave="{{ onPreviewLeave }}" style="position:relative;flex:1;min-height:320px;overflow:hidden;border:1px solid #222222;cursor:crosshair;background:#080808">
+        <div style="position:absolute;inset:0;z-index:1">
+          <img src="{{ previewImgSrc }}" alt="{{ previewAlt }}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" />
+        </div>
+        <div ref="{{ blurLayerRef }}" style="position:absolute;inset:0;z-index:2;filter:blur(12px) grayscale(0.5);pointer-events:none">
+          <img src="{{ previewImgSrc }}" alt="{{ previewAlt }}" style="width:100%;height:100%;object-fit:cover;display:block" />
+          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.06) 0px,rgba(255,255,255,0.06) 1px,transparent 1px,transparent 3px);mix-blend-mode:overlay"></div>
+        </div>
+        <div style="position:absolute;left:14px;top:14px;z-index:3;background:rgba(8,8,8,0.75);padding:8px 12px;max-width:calc(100% - 28px)">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--accent)">{{ previewIndex }}</div>
+          <div style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.05em;color:#F0F0F0;margin-top:4px;white-space:pre-line">{{ previewLabel }}</div>
+        </div>
+        <div style="position:absolute;left:14px;bottom:14px;z-index:3;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--accent);background:rgba(8,8,8,0.75);padding:4px 8px">{{ previewStatus }}</div>
+        <span onClick="{{ onOpenCaseStudy }}" style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#080808;background:var(--accent);border:1px solid var(--accent);padding:9px 16px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s" style-hover="background:#080808;color:var(--accent)">[ OPEN FULL CASE STUDY &#8595; ]</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="selected-systems" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:clamp(36px,6vw,80px) 20px 18px 20px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">
+    <span style="color:#F0F0F0">[ SELECTED SYSTEMS // 003 ]</span>
+    <span>CLICK A DOSSIER TO DECRYPT</span>
+  </div>
+
+  <div ref="{{ gridRef }}" onClick="{{ onToggle }}" style="border-top:1px solid #222222;border-bottom:1px solid #222222">
+
+    <div data-group-header="1" style="border-bottom:1px solid #222222;cursor:pointer;transition:background .2s" style-hover="background:#0d0d0d">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding:clamp(18px,2.4vw,30px) 20px">
+        <div style="min-width:0;flex:1 1 320px">
+          <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ SYSTEM 01 // EDITORIAL, VISUAL STORYTELLING &amp; PHOTOGRAPHY ]</div>
+          <div style="margin-top:6px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">Focus: Driven by my passion for photography - composition, light, focus, visual narrative, and spatial aesthetics</div>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:{{ g1StatusColor }};white-space:nowrap;animation:{{ g1StatusAnim }}">{{ g1Status }} {{ g1Indicator }}</span>
+      </div>
+      <div style="position:relative;overflow:hidden;max-height:{{ g1Max }};transition:max-height .5s cubic-bezier(.16,1,.3,1)">
+        <sc-if value="{{ g1Scanning }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);box-shadow:0 0 12px 2px var(--accent);animation:scanSweep .7s linear;z-index:2"></div>
+        </sc-if>
+
+        <div data-row="1" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag1Anim }}">{{ tag1 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">FINE ART:</span><span data-scramble="1" style="display:block">UNFILTERED CANVAS (MAJA PORTFOLIO)</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ MINIMALIST ARCHITECTURE // DIGITAL GALLERY // E-COMMERCE ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m1 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h1 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-01" shape="rect" src="assets/maja.png" placeholder="FINE ART - unfiltered canvas"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">Extreme monochromatic minimalism working as a digital gallery. The design surrenders entirely to the art, with zero visual noise, holding all attention on texture and color.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-row="2" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag2Anim }}">{{ tag2 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">ARCHITECTURE STUDIO:</span><span data-scramble="1" style="display:block">EDITORIAL SPACE</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ FLAGSHIP CASE STUDY // SPATIAL LAYOUT // LUXURY ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m2 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h2 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #333333;min-width:0">
+                  <image-slot id="proj-02" shape="rect" src="assets/edge-architecture.png" placeholder="EDGE STUDIO - architectural flagship"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">Editorial design for a premium architecture studio. Reduced to perfection, with auto-layout mathematics and a spatial balance that takes the air out of the room.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-group-header="2" style="border-bottom:1px solid #222222;cursor:pointer;transition:background .2s" style-hover="background:#0d0d0d">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding:clamp(18px,2.4vw,30px) 20px">
+        <div style="min-width:0;flex:1 1 320px">
+          <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ SYSTEM 02 // FUNCTIONAL UX, SAAS &amp; SERVICE SYSTEMS ]</div>
+          <div style="margin-top:6px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">Focus: Complex user flows, service architecture, and intuitive user journeys</div>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:{{ g2StatusColor }};white-space:nowrap;animation:{{ g2StatusAnim }}">{{ g2Status }} {{ g2Indicator }}</span>
+      </div>
+      <div style="position:relative;overflow:hidden;max-height:{{ g2Max }};transition:max-height .5s cubic-bezier(.16,1,.3,1)">
+        <sc-if value="{{ g2Scanning }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);box-shadow:0 0 12px 2px var(--accent);animation:scanSweep .7s linear;z-index:2"></div>
+        </sc-if>
+
+        <div data-row="3" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag3Anim }}">{{ tag3 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">SAAS PLATFORM:</span><span data-scramble="1" style="display:block">BEHAVIORAL WORKFLOW</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ INFORMATION ARCHITECTURE // COMPLEX UX // TRUST-FIRST ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m3 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h3 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-03" shape="rect" src="assets/fittrack-hero.png" placeholder="SAAS PLATFORM - behavioral workflow"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">In an emergency, bad UX is unacceptable. Every critical contact and workflow detail lands in the first second. The architecture is built on the psychology of calm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-row="4" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag4Anim }}">{{ tag4 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">K-9 GROOMING SALON:</span><span data-scramble="1" style="display:block">BOOKING SYSTEM</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ EMPATHIC UI // SERVICE SYSTEM // UX FLOW ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m4 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h4 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-04" shape="rect" placeholder="K-9 GROOMING - booking system"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">Tactile, empathic psychology in the UI. It builds instant trust with pet owners through clean booking paths and playful micro-components.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-group-header="3" style="cursor:pointer;transition:background .2s" style-hover="background:#0d0d0d">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding:clamp(18px,2.4vw,30px) 20px">
+        <div style="min-width:0;flex:1 1 320px">
+          <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ SYSTEM 03 // HIGH-END E-COMMERCE &amp; BRAND STRATEGY ]</div>
+          <div style="margin-top:6px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">Focus: High-converting landing pages, business psychology, and prestige branding</div>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:{{ g3StatusColor }};white-space:nowrap;animation:{{ g3StatusAnim }}">{{ g3Status }} {{ g3Indicator }}</span>
+      </div>
+      <div style="position:relative;overflow:hidden;max-height:{{ g3Max }};transition:max-height .5s cubic-bezier(.16,1,.3,1)">
+        <sc-if value="{{ g3Scanning }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);box-shadow:0 0 12px 2px var(--accent);animation:scanSweep .7s linear;z-index:2"></div>
+        </sc-if>
+
+        <div data-row="5" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag5Anim }}">{{ tag5 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">HIGH-END E-COMMERCE:</span><span data-scramble="1" style="display:block">MINIMALIST LUXURY</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ B2B ARCHITECTURE // EVENT SYSTEM // HIGH-STAKES UX ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m5 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h5 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-05" shape="rect" placeholder="HIGH-END E-COMMERCE - minimalist luxury"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">Brutalist B2B architecture for fast ticket sales and a clean read on the agenda and speakers. No excess detail - raw functionality and clear business ROI.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-row="6" style="border-top:1px solid #222222;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#0d0d0d;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag6Anim }}">{{ tag6 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">GASTRONOMY UI:</span><span data-scramble="1" style="display:block">AUTHENTIC DINING EXPERIENCE</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ GASTRONOMY // DARK AESTHETIC // HIGH CONVERSION ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m6 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h6 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-06" shape="rect" placeholder="GASTRONOMY UI - dining experience hero"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">Food is never just food - it is status. Built on a deep nocturnal aesthetic and kinetic typography that creates an appetite for luxury, with an intuitive reservation system on a shortened booking path.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-row="7" style="border-top:1px solid #222222;background:#111111;transition:background .3s" style-hover="background:repeating-linear-gradient(0deg,rgba(255,51,0,0.06) 0px,rgba(255,51,0,0.06) 1px,transparent 1px,transparent 5px),#151515;box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(255,51,0,.35);animation:rowGlitch .3s steps(3)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:clamp(16px,2.2vw,30px) 20px">
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);animation:{{ tag7Anim }}">{{ tag7 }}</span>
+            <div style="min-width:0;flex:1 1 260px">
+              <h2 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3.8vw,58px);line-height:1.02;letter-spacing:-0.025em;overflow-wrap:break-word;transition:color .2s,transform .3s;transform-origin:left" style-hover="color:var(--accent);transform:translateX(10px)"><span data-scramble="1" style="display:block">FEELS LIKE BUBBLES:</span><span data-scramble="1" style="display:block">BRAND &amp; IDENTITY CONCEPT</span></h2>
+              <div style="margin-top:10px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">[ VISUAL IDENTITY // STORYTELLING // CUSTOM UI ]</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);white-space:nowrap">{{ m7 }}</span>
+          </div>
+          <div style="overflow:hidden;max-height:{{ h7 }};transition:max-height .6s cubic-bezier(.16,1,.3,1)">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 64px;padding:0 20px clamp(24px,3vw,44px) 20px;align-items:start">
+              <sc-if value="{{ showImages }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:3/2;background:#0d0d0d;border:1px solid #222222;min-width:0">
+                  <image-slot id="proj-07" shape="rect" placeholder="BRANDING - feels like bubbles"></image-slot>
+                </div>
+              </sc-if>
+              <p style="margin:0;min-width:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#8a8a8a;text-wrap:pretty">A fizzy, playful identity with a premium finish. Playful typography meets sophisticated UI to show how a brand can be fun and commercially serious at the same time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="overflow:hidden;border-bottom:1px solid #222222;padding:16px 0;background:#080808">
+    <div style="display:flex;width:max-content;animation:slide-left var(--marquee) linear infinite;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3vw,44px);letter-spacing:-0.01em;text-transform:uppercase;white-space:nowrap">
+      <span style="padding-right:40px">VISUAL PREDATORS <span style="color:var(--accent)">///</span> NOT TEMPLATES <span style="color:var(--accent)">///</span> PSYCHOLOGY FIRST <span style="color:var(--accent)">///</span> </span>
+      <span style="padding-right:40px">VISUAL PREDATORS <span style="color:var(--accent)">///</span> NOT TEMPLATES <span style="color:var(--accent)">///</span> PSYCHOLOGY FIRST <span style="color:var(--accent)">///</span> </span>
+    </div>
+  </div>
+
+  <div id="behavioral-dna" ref="{{ forensicRef }}" style="border-bottom:1px solid #222222;position:relative;overflow:hidden">
+    <div ref="{{ wireframeRef }}" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background-image:repeating-linear-gradient(0deg, rgba(240,240,240,0.1) 0px, rgba(240,240,240,0.1) 1px, transparent 1px, transparent 32px),repeating-linear-gradient(90deg, rgba(240,240,240,0.1) 0px, rgba(240,240,240,0.1) 1px, transparent 1px, transparent 32px)"></div>
+    <div ref="{{ scanDotRef }}" style="position:absolute;top:0;left:0;width:22px;height:22px;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0)">
+      <div style="position:absolute;top:50%;left:0;width:100%;height:1px;background:var(--accent)"></div>
+      <div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--accent)"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:24px 24px 0 24px;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">
+      <span style="color:var(--accent)">[ CASE FILE #01: SUBJECT PROFILE ]</span>
+      <span style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;animation:blink 1.6s steps(1) infinite"></span>[ STATUS: ACTIVE INVESTIGATION ]</span>
+    </div>
+    <div style="padding:16px 24px clamp(28px,4vw,48px) 24px">
+      <h2 data-scramble="1" style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,5.4vw,84px);line-height:0.98;letter-spacing:-0.03em;text-transform:uppercase;overflow-wrap:break-word">THE BEHAVIORAL DNA</h2>
+    </div>
+
+    <div ref="{{ dossierRef }}" style="padding:8px 24px clamp(36px,6vw,60px) 24px;min-width:0;will-change:transform">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.4vw,28px)">
+      <div style="background:#080808;border:1px solid rgba(255,255,255,0.1);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ 01 // HUMAN BEHAVIOR ]</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-0.01em;text-transform:uppercase;color:#F0F0F0">Pixels &amp; People</div>
+        <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#F0F0F0;text-wrap:pretty">My journey didn't start with pixels; it started with people. As a <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[psychologist]</span> and later a representative for numerous companies in the business sector, my focus for over three decades has been on one thing: your growth-both personal and collective.</p>
+      </div>
+      <div style="background:#080808;border:1px solid rgba(255,255,255,0.1);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ 02 // BEHAVIORAL STRATEGY ]</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-0.01em;text-transform:uppercase;color:#F0F0F0">Business DNA</div>
+        <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#F0F0F0;text-wrap:pretty">I have developed expertise in child and human behavior and complex project management. I understand the <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[DNA of a successful business]</span>, and today, I channel that precision into functional digital experiences for you. I turn your vision into creative design by focusing on <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[the 'why' behind every click]</span>. I design for the most important element of your business: the human.</p>
+      </div>
+      <div style="background:#080808;border:1px solid rgba(255,255,255,0.1);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[ 03 // CONTINUOUS EVOLUTION ]</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-0.01em;text-transform:uppercase;color:#F0F0F0">Lifelong Learning &amp; Emotion</div>
+        <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#F0F0F0;text-wrap:pretty">If I am continuously learning and mastering new design tools at <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[50+ years old]</span>, it proves one thing: we never stop evolving-I learn, <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[YOU learn]</span>, and we all have the capacity to grow every single day. My passion for photography further fuels this journey, teaching me to find the perfect balance between light, focus, and <span style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">[human emotion]</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#222222;border-top:1px solid #222222;border-bottom:1px solid #222222">
+    <div style="background:#080808;padding:clamp(20px,3vw,36px) 20px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:1.05;letter-spacing:-0.03em;color:var(--accent)">30+</div>
+      <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);margin-top:10px">YEARS IN PSYCHOLOGY &amp; HUMAN BEHAVIOR</div>
+    </div>
+    <div style="background:#080808;padding:clamp(20px,3vw,36px) 20px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:1.05;letter-spacing:-0.03em">100%</div>
+      <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);margin-top:10px">HUMAN-CENTERED UX STRATEGY</div>
+    </div>
+    <div style="background:#080808;padding:clamp(20px,3vw,36px) 20px">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:1.05;letter-spacing:-0.03em">10X</div>
+      <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85);margin-top:10px">GENERATIVE AI &amp; DESIGN SPEED</div>
+    </div>
+  </div>
+
+  <div id="contact" style="padding:clamp(48px,8vw,120px) 20px clamp(28px,4vw,48px) 20px">
+    <h2 style="margin:0 0 clamp(24px,4vw,44px) 0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(34px,7.6vw,116px);line-height:0.95;letter-spacing:-0.03em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word">Ready to unleash <span style="color:var(--accent)">your brand?</span></h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="#contact" style="display:block;white-space:nowrap;padding:16px 28px;border:1px solid #F0F0F0;color:#F0F0F0;font-family:'Space Mono',monospace;font-size:clamp(12px,1.3vw,15px);letter-spacing:0.1em;transition:background .2s,color .2s,transform .2s" style-hover="background:var(--accent);border-color:var(--accent);color:#080808;transform:translateY(-2px)">[&nbsp;INITIATE CONTACT&nbsp;]</a>
+      <a href="#deck" style="display:block;white-space:nowrap;padding:16px 28px;border:1px solid #333333;color:#8a8a8a;font-family:'Space Mono',monospace;font-size:clamp(12px,1.3vw,15px);letter-spacing:0.1em;transition:background .2s,color .2s,transform .2s" style-hover="background:#111111;border-color:#F0F0F0;color:#F0F0F0;transform:translateY(-2px)">[&nbsp;DOWNLOAD CV / DECK&nbsp;]</a>
+    </div>
+    <div style="margin-top:clamp(20px,3vw,36px);font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent)">Warning: High-conversion design ahead.</div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:14px 20px;border-top:1px solid #222222;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">
+    <span>[ SKOPJE, MK // 2026 EDITION ]</span>
+    <span>BUILT WITH CLAUDE DESIGN + FIGMA</span>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;orange&quot;,&quot;green&quot;,&quot;white&quot;],&quot;default&quot;:&quot;orange&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;xray&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Interaction&quot;},&quot;physics&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:0,&quot;max&quot;:200,&quot;step&quot;:10,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Interaction&quot;},&quot;showImages&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:26,&quot;min&quot;:8,&quot;max&quot;:60,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { open: 0, group: 0, scanningGroup: null, selectedRow: 1, mobileMenuOpen: false, isMobile: false };
+
+  fitHeroText = () => {
+    const hero = this.heroRef.current;
+    if (!hero) return;
+    let size = 92;
+    hero.style.fontSize = size + 'px';
+    let guard = 60;
+    while (hero.scrollWidth > hero.clientWidth && size > 18 && guard-- > 0) {
+      size -= 2;
+      hero.style.fontSize = size + 'px';
+    }
+  };
+
+  scheduleFitHeroText = () => {
+    requestAnimationFrame(() => requestAnimationFrame(this.fitHeroText));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(this.fitHeroText));
+    }
+  };
+
+  ensureHeroRO = () => {
+    const node = this.heroRef.current;
+    if (node === this._heroRONode) return;
+    if (this._heroRO) this._heroRO.disconnect();
+    this._heroRONode = node;
+    if (node && typeof ResizeObserver !== 'undefined') {
+      this.fitHeroText();
+      this._heroRO = new ResizeObserver(() => this.fitHeroText());
+      this._heroRO.observe(node.parentElement || node);
+    }
+  };
+
+  lensRef = React.createRef();
+
+  heroRef = React.createRef();
+  velRef = React.createRef();
+  gridRef = React.createRef();
+  rootRef = React.createRef();
+  forensicRef = React.createRef();
+  wireframeRef = React.createRef();
+  scanDotRef = React.createRef();
+  sidebarRef = React.createRef();
+  dossierRef = React.createRef();
+  dockRef = React.createRef();
+  previewFrameRef = React.createRef();
+  blurLayerRef = React.createRef();
+  PROJECT_IMG_SRC = { 1: 'assets/maja.png', 2: 'assets/edge-architecture.png', 3: 'assets/fittrack-hero.png' };
+  PROJECTS = {
+    1: { title: 'FINE ART: UNFILTERED CANVAS', tag: 'MINIMALIST GALLERY // E-COMMERCE' },
+    2: { title: 'ARCHITECTURE STUDIO: EDITORIAL SPACE', tag: 'FLAGSHIP CASE // SPATIAL LAYOUT' },
+    3: { title: 'SAAS PLATFORM: BEHAVIORAL WORKFLOW', tag: 'INFORMATION ARCHITECTURE // TRUST-FIRST UX' },
+    4: { title: 'K-9 GROOMING SALON: URBAN TAILS', tag: 'EMPATHIC UI // SERVICE SYSTEM' },
+    5: { title: 'HIGH-END E-COMMERCE', tag: 'B2B ARCHITECTURE // HIGH-STAKES UX' },
+    6: { title: 'GASTRONOMY UI', tag: 'DARK AESTHETIC // HIGH CONVERSION' },
+    7: { title: 'FEELS LIKE BUBBLES', tag: 'VISUAL IDENTITY // STORYTELLING' }
+  };
+  scrambleChars = '!<>-_\\/[]{}—=+*^?#';
+  p = { x: -999, y: -999, lx: -999, ly: -999, v: 0, sv: 0 };
+
+  componentDidMount() {
+    this.fitHeroText();
+    this.scheduleFitHeroText();
+    window.addEventListener('resize', this.fitHeroText);
+    this.syncVars();
+    window.addEventListener('mousemove', this.onMove, { passive: true });
+    this.raf = requestAnimationFrame(this.tick);
+    this.setupScramble();
+    this.ensureHeroRO();
+    if (this.rootRef.current && typeof ResizeObserver !== 'undefined') {
+      this._rootRO = new ResizeObserver((entries) => {
+        const w = entries[0].contentRect.width;
+        const m = w <= 768;
+        if (m !== this.state.isMobile) this.setState((s) => ({ isMobile: m, mobileMenuOpen: m ? s.mobileMenuOpen : false }));
+      });
+      this._rootRO.observe(this.rootRef.current);
+    }
+    this._mobilePoll = setInterval(() => {
+      const node = this.rootRef.current;
+      if (!node) return;
+      const m = node.clientWidth <= 768;
+      if (m !== this.state.isMobile) this.setState((s) => ({ isMobile: m, mobileMenuOpen: m ? s.mobileMenuOpen : false }));
+    }, 400);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.fitHeroText);
+    window.removeEventListener('mousemove', this.onMove);
+    cancelAnimationFrame(this.raf);
+    if (this.scrambleObserver) this.scrambleObserver.disconnect();
+    if (this._rootRO) this._rootRO.disconnect();
+    if (this._mobilePoll) clearInterval(this._mobilePoll);
+    if (this._heroRO) this._heroRO.disconnect();
+  }
+
+  toggleMobileMenu = () => this.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+
+  onMobileNavClick = (e) => {
+    this.onDockClick(e);
+    this.setState({ mobileMenuOpen: false });
+  };
+
+  setupScramble() {
+    const root = this.rootRef.current;
+    if (!root) return;
+    const els = root.querySelectorAll('[data-scramble]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          this.runScramble(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach((el) => io.observe(el));
+    this.scrambleObserver = io;
+  }
+
+  runScramble(el) {
+    const target = el.textContent;
+    const chars = this.scrambleChars;
+    const total = target.length;
+    let iter = 0;
+    clearInterval(el._scrambleTimer);
+    el._scrambleTimer = setInterval(() => {
+      el.textContent = target.split('').map((ch, i) => {
+        if (ch === ' ') return ' ';
+        if (i < iter) return target[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      iter += Math.max(1, total / 18);
+      if (iter >= total) {
+        clearInterval(el._scrambleTimer);
+        el.textContent = target;
+      }
+    }, 28);
+  }
+  componentDidUpdate(prev, prevState) {
+    if (prev.props !== this.props) this.syncVars();
+    if (prevState && prevState.isMobile !== this.state.isMobile && !this.state.isMobile) this.scheduleFitHeroText();
+    this.ensureHeroRO();
+  }
+
+  syncVars() {
+    const root = document.documentElement;
+    const accents = { orange: '#FF3300', green: '#00FF66', white: '#F0F0F0' };
+    root.style.setProperty('--accent', accents[this.props.accent] || accents.orange);
+    root.style.setProperty('--marquee', (this.props.marqueeSpeed ?? 26) + 's');
+  }
+
+  onDockClick = (e) => {
+    const target = e.target.closest('[data-target]');
+    if (!target) return;
+    const id = target.dataset.target;
+    if (id === 'scrolltop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' });
+  };
+
+  onMove = (e) => {
+    const p = this.p;
+    if (p.x < -900) { p.x = e.clientX; p.y = e.clientY; p.lx = e.clientX; p.ly = e.clientY; }
+    const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+    p.v = Math.min(1, Math.max(p.v, d / 45));
+    p.x = e.clientX; p.y = e.clientY;
+  };
+
+  tick = () => {
+    const p = this.p;
+    p.lx += (p.x - p.lx) * 0.16;
+    p.ly += (p.y - p.ly) * 0.16;
+    p.sv += (p.v - p.sv) * 0.14;
+    p.v *= 0.88;
+
+    const lens = this.lensRef.current, grid = this.gridRef.current;
+    if (lens && grid && (this.props.xray ?? true)) {
+      const r = grid.getBoundingClientRect();
+      const inside = p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom;
+      const size = 190 + p.sv * 130;
+      lens.style.width = size + 'px';
+      lens.style.height = size + 'px';
+      lens.style.transform = 'translate3d(' + (p.lx - size / 2) + 'px,' + (p.ly - size / 2) + 'px,0)';
+      lens.style.opacity = inside ? '1' : '0';
+    } else if (lens) {
+      lens.style.opacity = '0';
+    }
+
+    const hero = this.heroRef.current;
+    if (hero) {
+      const g = (this.props.physics ?? 100) / 100;
+      hero.style.transform = 'scale(' + (1 + p.sv * 0.045 * g) + ') skewX(' + (-p.sv * 1.6 * g) + 'deg)';
+      hero.style.letterSpacing = (-0.03 + p.sv * 0.014 * g) + 'em';
+    }
+    const vel = this.velRef.current;
+    if (vel) vel.textContent = 'VEL ' + p.sv.toFixed(2);
+
+    const fr = this.forensicRef.current;
+    if (fr) {
+      const frect = fr.getBoundingClientRect();
+      const finside = p.x > frect.left && p.x < frect.right && p.y > frect.top && p.y < frect.bottom;
+      const flx = finside ? p.lx - frect.left : -999;
+      const fly = finside ? p.ly - frect.top : -999;
+      const wf = this.wireframeRef.current, dot = this.scanDotRef.current;
+      if (wf) {
+        const mask = 'radial-gradient(circle 200px at ' + flx + 'px ' + fly + 'px, black 0%, transparent 100%)';
+        wf.style.maskImage = mask;
+        wf.style.webkitMaskImage = mask;
+        wf.style.opacity = finside ? '1' : '0';
+      }
+      if (dot) {
+        dot.style.transform = 'translate3d(' + (flx - 11) + 'px,' + (fly - 11) + 'px,0)';
+        dot.style.opacity = finside ? '1' : '0';
+      }
+      const mid = frect.top + frect.height / 2 - window.innerHeight / 2;
+      const par = Math.max(-1, Math.min(1, -mid / (window.innerHeight * 0.9)));
+      if (this.sidebarRef.current) this.sidebarRef.current.style.transform = 'translateY(' + (par * 24) + 'px)';
+      if (this.dossierRef.current) this.dossierRef.current.style.transform = 'translateY(' + (par * 28.8) + 'px)';
+    }
+
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  onToggle = (e) => {
+    const gh = e.target.closest('[data-group-header]');
+    if (gh) { this.onGroupToggle(Number(gh.dataset.groupHeader)); return; }
+    const row = e.target.closest('[data-row]');
+    if (!row) return;
+    const n = Number(row.dataset.row);
+    this.setState((s) => ({ open: s.open === n ? 0 : n }));
+  };
+
+  onGroupToggle = (n) => {
+    if (this.state.group === n) { this.setState({ group: 0, open: 0 }); return; }
+    if (this.state.scanningGroup) return;
+    clearTimeout(this._scanTimer);
+    this.setState({ scanningGroup: n, group: 0, open: 0 });
+    this._scanTimer = setTimeout(() => {
+      this.setState({ scanningGroup: null, group: n });
+    }, 700);
+  };
+
+  closeCaseStudy = () => this.setState({ caseStudyOpen: false });
+
+  onSelectPreview = (e) => {
+    const t = e.target.closest('[data-row]');
+    if (!t) return;
+    this.setState({ selectedRow: Number(t.dataset.row) });
+  };
+
+  onOpenCaseStudy = () => {
+    const n = this.state.selectedRow;
+    const g = n <= 2 ? 1 : (n <= 4 ? 2 : 3);
+    clearTimeout(this._scanTimer);
+    this.setState({ group: g, open: n, scanningGroup: null });
+    requestAnimationFrame(() => {
+      const els = document.querySelectorAll('[data-row="' + n + '"]');
+      const el = els[els.length - 1];
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    });
+  };
+
+  onPreviewMove = (e) => {
+    const frame = this.previewFrameRef.current;
+    const blur = this.blurLayerRef.current;
+    if (!frame || !blur) return;
+    const r = frame.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const mask = 'radial-gradient(circle 90px at ' + x + 'px ' + y + 'px, transparent 0, transparent 85px, black 95px, black 100%)';
+    blur.style.maskImage = mask;
+    blur.style.webkitMaskImage = mask;
+  };
+
+  onPreviewLeave = () => {
+    const blur = this.blurLayerRef.current;
+    if (!blur) return;
+    blur.style.maskImage = 'none';
+    blur.style.webkitMaskImage = 'none';
+  };
+
+  renderVals() {
+    const open = this.state.open;
+    const v = {
+      showImages: this.props.showImages ?? true,
+      previewIndex: this.state.idx ? '[ ' + this.state.idx + ' ]' : '[ -- ]',
+      selectedRow: this.state.selectedRow,
+      previewImgId: 'proj-0' + this.state.selectedRow,
+      previewImgSrc: this.PROJECT_IMG_SRC[this.state.selectedRow] || 'assets/maja.png',
+      previewIndex: '[ 0' + this.state.selectedRow + ' ]',
+      previewLabel: this.PROJECTS[this.state.selectedRow].title + '\n' + this.PROJECTS[this.state.selectedRow].tag,
+      previewAlt: this.PROJECTS[this.state.selectedRow].title + ' project interface preview',
+      previewStatus: '[ INDEX MATCH: FOUND // CLICK TO NAVIGATE TO EVIDENCE ]',
+      onSelectPreview: this.onSelectPreview,
+      onOpenCaseStudy: this.onOpenCaseStudy,
+      onPreviewMove: this.onPreviewMove,
+      onPreviewLeave: this.onPreviewLeave,
+      onToggle: this.onToggle,
+      caseStudyOpen: this.state.caseStudyOpen ?? false,
+      closeCaseStudy: this.closeCaseStudy,
+      lensRef: this.lensRef,
+      heroRef: this.heroRef,
+      velRef: this.velRef,
+      gridRef: this.gridRef,
+      rootRef: this.rootRef,
+      forensicRef: this.forensicRef,
+      wireframeRef: this.wireframeRef,
+      scanDotRef: this.scanDotRef,
+      sidebarRef: this.sidebarRef,
+      dossierRef: this.dossierRef,
+      dockRef: this.dockRef,
+      onDockClick: this.onDockClick,
+      isMobile: this.state.isMobile ?? false,
+      mobileMenuOpen: this.state.mobileMenuOpen ?? false,
+      toggleMobileMenu: this.toggleMobileMenu,
+      onMobileNavClick: this.onMobileNavClick
+    };
+    for (let i = 1; i <= 7; i++) {
+      v['h' + i] = open === i ? '1400px' : '0px';
+      v['m' + i] = open === i ? '[ CLOSE FILE ]' : '[ EXAMINE CASE FILE ]';
+    }
+    const group = this.state.group;
+    const scanningGroup = this.state.scanningGroup;
+    const groups = [
+      { id: 1, rows: [1, 2], max: '900px' },
+      { id: 2, rows: [3, 4], max: '900px' },
+      { id: 3, rows: [5, 6, 7], max: '1300px' }
+    ];
+    groups.forEach((g) => {
+      const isScanning = scanningGroup === g.id;
+      const isOpen = group === g.id;
+      v['g' + g.id + 'Scanning'] = isScanning;
+      v['g' + g.id + 'Max'] = (isScanning || isOpen) ? g.max : '0px';
+      v['g' + g.id + 'Status'] = isScanning
+        ? '[ STATUS: DECRYPTING... ]'
+        : isOpen
+          ? '[ STATUS: DECRYPTED // ACCESS GRANTED ]'
+          : '[ STATUS: CLASSIFIED // ' + g.rows.length + ' EVIDENCE FILES ]';
+      v['g' + g.id + 'StatusColor'] = isOpen ? '#F0F0F0' : 'var(--accent)';
+      v['g' + g.id + 'StatusAnim'] = isScanning ? 'lockFlicker .5s steps(2) infinite' : 'none';
+      v['g' + g.id + 'Indicator'] = isOpen ? '[ - ]' : '[ + ]';
+      g.rows.forEach((r) => {
+        v['tag' + r] = isScanning ? '[ LOCKED ]' : (isOpen ? '[ DECRYPTED: EVIDENCE 0' + r + ' ]' : '[ LOCKED ]');
+        v['tag' + r + 'Anim'] = isScanning ? 'lockFlicker .4s steps(2) infinite' : 'none';
+      });
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+html, body { margin: 0; padding: 0; background: #080808; }
+* { box-sizing: border-box; }
+#ft-scrollbox::-webkit-scrollbar { width: 10px; }
+#ft-scrollbox::-webkit-scrollbar-track { background: #111111; }
+#ft-scrollbox::-webkit-scrollbar-thumb { background: #FF3300; border-radius: 0; }
+#ft-scrollbox { scrollbar-color: #FF3300 #111111; scrollbar-width: thin; }
+@keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+</style>
+</helmet>
+
+<div style="background:#080808;color:#F0F0F0;font-family:'Inter',sans-serif;min-height:100vh;padding:clamp(16px,3vw,32px)">
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 24px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:8px;height:8px;background:#FF3300;display:block;animation:blink 1.6s steps(1) infinite"></span>
+      <h1 style="margin:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-0.02em;text-transform:uppercase;color:#F0F0F0">FORENSIC SCANNING OVERLAY</h1>
+    </div>
+    <span style="font-size:11px;letter-spacing:0.12em;color:#707070">[ SUBJECT: FITTRACK LANDING PAGE // LIVE SCAN ]</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start">
+
+    <div style="min-width:0;perspective:1400px">
+      <div ref="{{ frameRef }}" onMouseMove="{{ onFrameMove }}" onMouseLeave="{{ onFrameLeave }}" style="border:1px solid #222222;background:#0d0d0d;transform:perspective(1400px) rotateX(0deg) rotateY(0deg);transition:transform .15s ease-out;transform-style:preserve-3d">
+        <div style="display:flex;align-items:center;gap:16px;padding:12px 16px;background:#151515;border-bottom:1px solid #222222">
+          <div style="display:flex;gap:8px">
+            <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:block"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:#28c840;display:block"></span>
+          </div>
+          <div style="flex:1;min-width:0;background:#0d0d0d;border:1px solid #222222;border-radius:5px;padding:6px 14px;font-family:'Space Mono',monospace;font-size:12px;color:#707070;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">fittrack.io/preview</div>
+        </div>
+
+        <div style="position:relative">
+          <div id="ft-scrollbox" ref="{{ scrollRef }}" onMouseMove="{{ onScrollMove }}" onMouseLeave="{{ onScrollLeave }}" style="height:750px;overflow-y:scroll;background:#111111">
+            <img src="uploads/Lending%20page%201%20FitTrack-Final%202%2021.04.png" alt="FitTrack landing page full screenshot" style="width:100%;display:block" />
+          </div>
+
+          <div ref="{{ lineRef }}" style="position:absolute;left:0;top:0;width:100%;height:0;border-top:2px solid #FF3300;box-shadow:0 0 10px 1px rgba(255,51,0,.8);pointer-events:none;opacity:0"></div>
+
+          <div ref="{{ tagRef }}" style="position:absolute;right:16px;top:0;max-width:260px;pointer-events:none;opacity:0;background:rgba(8,8,8,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #FF3300;padding:10px 14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#F0F0F0;line-height:1.5">{{ tagLabel }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:sticky;top:16px;min-width:0">
+      <div style="border:1px solid #222222;background:#0d0d0d">
+        <div style="padding:16px 18px;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#FF3300">[ CASE FILE: FITTRACK ARCHITECTURE ]</div>
+        <div style="display:flex;flex-direction:column">
+          <div onClick="{{ go1 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c1 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 01 // HERO &amp; VALUE PROP ]</div>
+          <div onClick="{{ go2 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c2 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 02 // TRUST &amp; SOCIAL PROOF ]</div>
+          <div onClick="{{ go3 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c3 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 03 // PROBLEM STATEMENT ]</div>
+          <div onClick="{{ go4 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c4 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 04 // FEATURE GRID ]</div>
+          <div onClick="{{ go5 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c5 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 05 // CROSS-PLATFORM UI ]</div>
+          <div onClick="{{ go6 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c6 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 06 // TESTIMONIALS ]</div>
+          <div onClick="{{ go7 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c7 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 07 // PRICING TIER MATRIX ]</div>
+          <div onClick="{{ go8 }}" style="padding:13px 18px;border-bottom:1px solid #1a1a1a;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c8 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 08 // CONVERSION CTA ]</div>
+          <div onClick="{{ go9 }}" style="padding:13px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em;color:{{ c9 }};cursor:pointer;transition:background .15s,color .15s" style-hover="background:#151515;color:#FF3300">[ 09 // FOOTER ARCHITECTURE ]</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#707070;line-height:1.8">MOVE THE CURSOR OVER THE SCREENSHOT: A SCANNER LINE + FORENSIC TAG TRACK YOUR POSITION. THE FRAME TILTS IN 3D AS YOU MOVE ACROSS IT. CLICK A FILE ENTRY TO JUMP TO THAT ZONE.</div>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { zoneIdx: -1 };
+  scrollRef = React.createRef();
+  frameRef = React.createRef();
+  lineRef = React.createRef();
+  tagRef = React.createRef();
+
+  zones = [
+    { f: 0.00, label: 'BEHAVIORAL TRIGGER: URGENCY BADGE + SOCIAL PROOF ANCHOR' },
+    { f: 0.16, label: 'UX ARCHITECTURE: THIRD-PARTY CREDIBILITY TRANSFER' },
+    { f: 0.22, label: 'BEHAVIORAL TRIGGER: PAIN AGITATION (LOSS AVERSION)' },
+    { f: 0.31, label: 'UX ARCHITECTURE: MODULAR VALUE DECOMPOSITION' },
+    { f: 0.40, label: 'UX ARCHITECTURE: DEVICE-AGNOSTIC TRUST SIGNAL' },
+    { f: 0.48, label: 'BEHAVIORAL TRIGGER: PEER VALIDATION' },
+    { f: 0.55, label: 'UX ARCHITECTURE: PRICING ANCHORING (DECOY EFFECT)' },
+    { f: 0.68, label: 'BEHAVIORAL TRIGGER: HIGH CONVERSION CTA' },
+    { f: 0.74, label: 'UX ARCHITECTURE: TRUST FOOTER + RETENTION CAPTURE' }
+  ];
+
+  onScrollMove = (e) => {
+    const box = this.scrollRef.current;
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    const cy = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    const contentY = cy + box.scrollTop;
+    const frac = box.scrollHeight ? contentY / box.scrollHeight : 0;
+    let idx = 0;
+    for (let i = 0; i < this.zones.length; i++) if (frac >= this.zones[i].f) idx = i;
+
+    if (this.lineRef.current) {
+      this.lineRef.current.style.top = cy + 'px';
+      this.lineRef.current.style.opacity = '1';
+    }
+    if (this.tagRef.current) {
+      this.tagRef.current.style.top = Math.max(0, Math.min(rect.height - 70, cy - 20)) + 'px';
+      this.tagRef.current.style.opacity = '1';
+    }
+    if (idx !== this.state.zoneIdx) this.setState({ zoneIdx: idx });
+  };
+
+  onScrollLeave = () => {
+    if (this.lineRef.current) this.lineRef.current.style.opacity = '0';
+    if (this.tagRef.current) this.tagRef.current.style.opacity = '0';
+  };
+
+  onFrameMove = (e) => {
+    const f = this.frameRef.current;
+    if (!f) return;
+    const r = f.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    f.style.transform = 'perspective(1400px) rotateX(' + (-py * 5) + 'deg) rotateY(' + (px * 7) + 'deg)';
+  };
+
+  onFrameLeave = () => {
+    const f = this.frameRef.current;
+    if (f) f.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg)';
+  };
+
+  goToZone(i) {
+    const box = this.scrollRef.current;
+    if (box) box.scrollTo({ top: this.zones[i].f * box.scrollHeight, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const idx = this.state.zoneIdx;
+    const v = {
+      tagLabel: idx >= 0 ? '[ ' + this.zones[idx].label + ' ]' : '',
+      scrollRef: this.scrollRef,
+      frameRef: this.frameRef,
+      lineRef: this.lineRef,
+      tagRef: this.tagRef,
+      onScrollMove: this.onScrollMove,
+      onScrollLeave: this.onScrollLeave,
+      onFrameMove: this.onFrameMove,
+      onFrameLeave: this.onFrameLeave
+    };
+    for (let i = 1; i <= 9; i++) {
+      v['c' + i] = idx === i - 1 ? '#FF3300' : '#B7B9CC';
+      v['go' + i] = this['go' + i] || (this['go' + i] = () => this.goToZone(i - 1));
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>
