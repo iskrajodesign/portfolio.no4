@@ -92,11 +92,11 @@ a:hover { color: #F0F0F0; }
   </sc-if>
 
   <div ref="{{ lensRef }}" style="position:fixed;top:0;left:0;width:200px;height:200px;border-radius:50%;border:1px solid var(--accent);backdrop-filter:invert(1) contrast(1.25) saturate(0);-webkit-backdrop-filter:invert(1) contrast(1.25) saturate(0);pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;will-change:transform">
-    <span style="position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);white-space:nowrap">X-RAY</span>
+    <span ref="{{ lensLabelRef }}" style="position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:var(--accent);white-space:nowrap">X-RAY</span>
   </div>
 
   <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100vh;min-height:100vh;display:flex;flex-direction:column;overflow:hidden">
+    <div style="position:relative;height:100vh;min-height:100vh;display:flex;flex-direction:column;overflow:hidden">
       <div style="position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 20px;height:46px;background:#080808;border-bottom:1px solid #222222;font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">
         <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">[ SYSTEM: HUMAN PSYCHOLOGY x CLAUDE AI x FIGMA ARCHITECTURE ]</span>
         <span style="display:flex;gap:20px;white-space:nowrap">
@@ -105,7 +105,13 @@ a:hover { color: #F0F0F0; }
         </span>
       </div>
 
-      <div style="margin:auto 0;padding:0 clamp(20px,19vw,220px) 0 20px;container-type:inline-size">
+      <div ref="{{ heroPhotoRef }}" style="position:absolute;top:46px;right:0;bottom:0;width:min(52%,calc((100vh - 46px) * 0.747));z-index:0;background:#080808;overflow:hidden">
+        <image-slot id="hero-photo" shape="rect" src="assets/iskra.png" placeholder="ISKRA - drop your photo here"></image-slot>
+        <div ref="{{ heroVeilRef }}" style="position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(22px) brightness(0.5) saturate(0.6);-webkit-backdrop-filter:blur(22px) brightness(0.5) saturate(0.6);mask-image:radial-gradient(circle 1px at -999px -999px, transparent 0, black 1px);-webkit-mask-image:radial-gradient(circle 1px at -999px -999px, transparent 0, black 1px)"></div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,0) 38%)"></div>
+      </div>
+
+      <div style="position:relative;z-index:1;pointer-events:none;margin:auto 0;padding:0 clamp(20px,19vw,220px) 0 20px;container-type:inline-size">
         <div style="display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;color:rgba(255,255,255,0.85);margin-bottom:clamp(20px,4vw,44px);max-width:100%">
           <span style="width:8px;height:8px;background:#FF2E00;display:block;flex-shrink:0;animation:blink 1.6s steps(1) infinite"></span>
           <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.95rem;letter-spacing:0.06em;color:#FFFFFF">INDEX 00 // MANIFESTO - THE SURFACE LIES. HOVER THE CURSOR TO REVEAL THE EVIDENCE.</span>
@@ -488,6 +494,9 @@ class Component extends DCLogic {
   };
 
   lensRef = React.createRef();
+  lensLabelRef = React.createRef();
+  heroPhotoRef = React.createRef();
+  heroVeilRef = React.createRef();
 
   heroRef = React.createRef();
   velRef = React.createRef();
@@ -512,7 +521,7 @@ class Component extends DCLogic {
     7: { title: 'FEELS LIKE BUBBLES', tag: 'VISUAL IDENTITY // STORYTELLING' }
   };
   scrambleChars = '!<>-_\\/[]{}—=+*^?#';
-  p = { x: -999, y: -999, lx: -999, ly: -999, v: 0, sv: 0 };
+  p = { x: -999, y: -999, lx: -999, ly: -999, v: 0, sv: 0, out: false };
 
   componentDidMount() {
     this.fitHeroText();
@@ -520,6 +529,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.fitHeroText);
     this.syncVars();
     window.addEventListener('mousemove', this.onMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', this.onPageLeave);
     this.raf = requestAnimationFrame(this.tick);
     this.setupScramble();
     this.ensureHeroRO();
@@ -541,6 +551,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('resize', this.fitHeroText);
     window.removeEventListener('mousemove', this.onMove);
+    document.documentElement.removeEventListener('mouseleave', this.onPageLeave);
     cancelAnimationFrame(this.raf);
     if (this.scrambleObserver) this.scrambleObserver.disconnect();
     if (this._rootRO) this._rootRO.disconnect();
@@ -618,7 +629,10 @@ class Component extends DCLogic {
     const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
     p.v = Math.min(1, Math.max(p.v, d / 45));
     p.x = e.clientX; p.y = e.clientY;
+    p.out = false;
   };
+
+  onPageLeave = () => { this.p.out = true; };
 
   tick = () => {
     const p = this.p;
@@ -627,15 +641,35 @@ class Component extends DCLogic {
     p.sv += (p.v - p.sv) * 0.14;
     p.v *= 0.88;
 
-    const lens = this.lensRef.current, grid = this.gridRef.current;
-    if (lens && grid && (this.props.xray ?? true)) {
-      const r = grid.getBoundingClientRect();
-      const inside = p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom;
-      const size = 190 + p.sv * 130;
+    const lens = this.lensRef.current;
+    const size = 190 + p.sv * 130;
+    const ph = this.heroPhotoRef.current, veil = this.heroVeilRef.current;
+    let inPhoto = false;
+    if (ph && veil) {
+      const pr = ph.getBoundingClientRect();
+      inPhoto = !p.out && p.x > pr.left && p.x < pr.right && p.y > pr.top && p.y < pr.bottom;
+      const hx = inPhoto ? p.lx - pr.left : -999;
+      const hy = inPhoto ? p.ly - pr.top : -999;
+      const rad = size / 2;
+      const vm = 'radial-gradient(circle ' + rad + 'px at ' + hx + 'px ' + hy + 'px, transparent 0, transparent ' + (rad * 0.68) + 'px, black ' + rad + 'px)';
+      veil.style.maskImage = vm;
+      veil.style.webkitMaskImage = vm;
+    }
+    if (lens && (this.props.xray ?? true)) {
+      const seen = p.x > -900 && !p.out;
       lens.style.width = size + 'px';
       lens.style.height = size + 'px';
       lens.style.transform = 'translate3d(' + (p.lx - size / 2) + 'px,' + (p.ly - size / 2) + 'px,0)';
-      lens.style.opacity = inside ? '1' : '0';
+      lens.style.opacity = seen ? '1' : '0';
+      const lf = inPhoto ? 'none' : 'invert(1) contrast(1.25) saturate(0)';
+      if (this._lensFilter !== lf) {
+        lens.style.backdropFilter = lf;
+        lens.style.webkitBackdropFilter = lf;
+        this._lensFilter = lf;
+      }
+      const lab = this.lensLabelRef.current;
+      const lt = inPhoto ? 'LIGHT' : 'X-RAY';
+      if (lab && lab.textContent !== lt) lab.textContent = lt;
     } else if (lens) {
       lens.style.opacity = '0';
     }
@@ -753,6 +787,9 @@ class Component extends DCLogic {
       caseStudyOpen: this.state.caseStudyOpen ?? false,
       closeCaseStudy: this.closeCaseStudy,
       lensRef: this.lensRef,
+      lensLabelRef: this.lensLabelRef,
+      heroPhotoRef: this.heroPhotoRef,
+      heroVeilRef: this.heroVeilRef,
       heroRef: this.heroRef,
       velRef: this.velRef,
       gridRef: this.gridRef,
